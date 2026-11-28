@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 1 : Préparation à l'évaluation – Statistique</title>
+<style>
+  :root{
+    --ink:#1c1c1c; --muted:#555; --line:#222; --accent:#0000e0;
+    --field:#f6f8ff; --field-border:#9aa4c7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#e9e9ec; color:var(--ink);
+    font-family:"Latin Modern Roman","Computer Modern",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.5;
+  }
+  .sheet{
+    max-width:860px; margin:24px auto; background:#fff;
+    padding:28px 44px 20px; box-shadow:0 2px 14px rgba(0,0,0,.15);
+  }
+  header.title{
+    position:relative; border:1px solid var(--line); text-align:center;
+    padding:22px 12px 14px; margin-top:10px;
+  }
+  header.title .chap{
+    position:absolute; top:-12px; left:14px; background:#fff; padding:0 6px;
+    font-style:italic; font-size:.82em;
+  }
+  header.title h1{margin:0; font-size:1.7em; letter-spacing:.03em; font-weight:700}
+  .identity{display:flex; gap:18px; margin:22px 0 28px; align-items:baseline; flex-wrap:wrap}
+  .identity label{font-weight:700; display:flex; gap:8px; align-items:baseline; flex:1 1 260px}
+  .identity input{flex:1; min-width:0}
+  input[type=text], textarea{
+    font:inherit; color:var(--ink); background:var(--field);
+    border:1px solid var(--field-border); border-radius:4px; padding:6px 9px;
+  }
+  textarea{width:100%; display:block; resize:vertical; line-height:1.5}
+  input[type=text]:focus, textarea:focus{outline:2px solid var(--accent); outline-offset:0; background:#fff}
+  .intro{margin:0 0 6px; font-size:.95em}
+  .chart-wrap{display:flex; justify-content:center; margin:6px 0 10px}
+  .chart-wrap svg{width:100%; max-width:620px; height:auto}
+  .problem{margin:26px 0 22px}
+  .problem .head{font-weight:700; display:flex; align-items:center; gap:8px}
+  .problem .qm{color:#b00020; font-size:1.6em; line-height:1; font-weight:700}
+  .problem blockquote{
+    margin:4px 0 0 5px; padding-left:12px; border-left:3px solid var(--ink);
+    font-weight:700; font-style:italic;
+  }
+  h2.q{font-size:.95em; font-style:italic; font-weight:700; margin:26px 0 6px}
+  .item{margin:0 0 14px 28px}
+  .item p{margin:0 0 6px}
+  .item.noans{margin-bottom:10px}
+  table.eff{border-collapse:collapse; margin:8px 0 8px 66px; max-width:calc(100% - 66px)}
+  table.eff td, table.eff th{border:1px solid var(--line); padding:5px 8px; text-align:center; font-weight:400}
+  table.eff th:first-child, table.eff td:first-child{text-align:left; min-width:230px}
+  table.eff input{width:56px; text-align:center; padding:4px 2px}
+  .scroll{overflow-x:auto}
+  .choices{display:flex; gap:26px; flex-wrap:wrap; margin:2px 0 8px 22px;
+    font-family:"Courier New",monospace; font-size:.95em}
+  .choices label{display:flex; align-items:center; gap:7px; cursor:pointer}
+  .choices input{width:16px; height:16px}
+  code{font-family:"Courier New",monospace; font-size:.92em}
+  .appel{display:flex; align-items:center; gap:18px; margin:24px 0 8px; font-weight:700}
+  .appel .badge{
+    flex:none; width:44px; height:44px; border:1.6px solid var(--ink); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:1.2em
+  }
+  table.comp{border-collapse:collapse; margin:30px auto 8px; width:min(560px,100%)}
+  table.comp th, table.comp td{border:1px solid var(--line); padding:6px 8px; text-align:center}
+  table.comp th{font-weight:700}
+  table.comp td input{width:100%; text-align:center}
+  table.comp td.note{border:none}
+  table.comp tr.noteRow td:nth-child(1){border:none}
+  table.comp tr.noteRow td:nth-child(2){font-weight:700; font-size:1.2em}
+  .note-in{display:flex; align-items:center; gap:6px}
+  .note-in input{width:64px; text-align:center}
+  footer{display:flex; justify-content:space-between; border-top:1px solid var(--line);
+    margin-top:30px; padding-top:6px; font-size:.85em}
+  .sc{font-variant:small-caps}
+  .tools{max-width:860px; margin:16px auto 0; display:flex; justify-content:flex-end}
+  .tools button{
+    font:inherit; font-size:.85em; background:#fff; border:1px solid #bbb; border-radius:6px;
+    padding:5px 12px; cursor:pointer; color:#444
+  }
+  .tools button:hover{background:#f2f2f2}
+  .verif{margin:30px 0 8px; text-align:center}
+  .verif button{
+    font:inherit; font-weight:700; font-size:1em; background:#1f4fd8; color:#fff; border:none;
+    border-radius:8px; padding:10px 24px; cursor:pointer
+  }
+  .verif button:hover{background:#173fb0}
+  #verif-msg{margin:12px 0 0; font-weight:700; min-height:1.4em}
+  #verif-msg span{display:block; margin:2px 0}
+  #verif-msg .bad{color:#b00020}
+  #verif-msg .warn{color:#b35c00}
+  #verif-msg .good{color:#1b7a3d}
+  .ok{background:#d6f5df !important; border-color:#2e9d57 !important}
+  .ko{background:#fcdadd !important; border-color:#d32f3f !important}
+  .warn.field, textarea.warn{background:#ffe6c2 !important; border-color:#e8912d !important}
+  table.eff td.ok, table.ss td.ok{background:#d6f5df}
+  table.eff td.ko, table.ss td.ko{background:#fcdadd}
+  .choices label.ok, .choices label.ko{padding:1px 6px; border:1px solid; border-radius:4px}
+  .choices.ko{outline:2px solid #d32f3f; outline-offset:3px; border-radius:4px}
+  .sheetbox{margin:6px 0 12px 28px; font-family:"Segoe UI",Arial,Helvetica,sans-serif; font-size:14px}
+  .sheetcap{font-family:inherit; font-size:.85em; color:var(--muted); margin-bottom:6px}
+  .sheetcap code{font-size:.95em}
+  .fbar{display:flex; align-items:center; border:1px solid #b9b9b9; border-bottom:none; background:#f3f3f3}
+  .fbar .fname{width:56px; text-align:center; padding:4px 0; border-right:1px solid #b9b9b9; font-weight:600}
+  .fbar .fx{padding:0 8px; color:#666; font-style:italic; font-family:Georgia,serif}
+  .fbar input{flex:1; min-width:0; border:none; border-left:1px solid #d0d0d0; border-radius:0; background:#fff; padding:4px 8px; font-family:"Courier New",monospace; font-size:13px}
+  table.ss{border-collapse:collapse; table-layout:fixed; border:1px solid #b9b9b9; background:#fff}
+  table.ss th{background:#e8e8e8; border:1px solid #c4c4c4; font-weight:600; color:#444; padding:2px 0; text-align:center; font-size:12px}
+  table.ss th.rh{width:32px}
+  table.ss td{border:1px solid #d4d4d4; padding:0; height:24px}
+  table.ss td input{width:100%; height:24px; border:none; border-radius:0; background:transparent; padding:0 5px; font:inherit; color:#000; text-align:left}
+  table.ss td input.num{text-align:right}
+  table.ss td input.err{color:#b00020}
+  table.ss td.sel{outline:2px solid #1a73e8; outline-offset:-2px; position:relative}
+  table.ss td input:focus{outline:none; background:#fff}
+  @media (max-width:640px){
+    .sheetbox{margin-left:0}
+    .sheet{padding:18px 16px; margin:0}
+    .item{margin-left:8px}
+    table.eff{margin-left:0; max-width:100%}
+    .choices{margin-left:8px}
+  }
+  @media print{
+    body{background:#fff} .sheet{box-shadow:none; margin:0} .tools{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="tools"><button type="button" id="reset">Effacer toutes les réponses</button></div>
+
+<main class="sheet">
+
+  <header class="title">
+    <span class="chap">Chapitre 1 : Comment analyser des données statistiques ?</span>
+    <h1>5. PRÉPARATION À L'ÉVALUATION</h1>
+  </header>
+
+  <div class="identity">
+    <label>Nom : <input type="text" id="nom" autocomplete="family-name"></label>
+    <label>Prénom : <input type="text" id="prenom" autocomplete="given-name"></label>
+  </div>
+
+  <p class="intro">
+    Dans un lycée, le jour de la rentrée, une enquête est réalisée auprès des élèves.<br>
+    On leur a posé la question : « Pendant combien de semaines avez-vous travaillé cet été ? »<br>
+    Les résultats de cette étude sont donnés dans le diagramme en bâtons ci-dessous.
+  </p>
+
+  <div class="chart-wrap">
+    <svg id="chart" viewBox="0 0 560 490" role="img"
+         aria-label="Diagramme en bâtons : nombre d'élèves selon le nombre de semaines de travail"></svg>
+  </div>
+
+  <section class="problem">
+    <div class="head"><span class="qm">?</span> Problématique :</div>
+    <blockquote>Pendant combien de semaines les élèves de ce lycée ont-ils travaillé en moyenne durant l'été ?</blockquote>
+  </section>
+
+  <h2 class="q">Question 1 :</h2>
+  <div class="item"><p>1.1. Quelles sont les personnes interrogées dans cette étude statistique ?</p>
+    <textarea id="r11" rows="2"></textarea></div>
+  <div class="item"><p>1.2. Quelle question a été posée à ces élèves ?</p>
+    <textarea id="r12" rows="2"></textarea></div>
+  <div class="item"><p>1.3. Combien d'élèves ont travaillé 5 semaines durant l'été ?</p>
+    <textarea id="r13" rows="2"></textarea></div>
+
+  <h2 class="q">Question 2 :</h2>
+  <div class="item"><p>2.1. À partir du graphique, compléter le tableau des effectifs ci-dessous.</p></div>
+  <div class="scroll">
+    <table class="eff">
+      <tr>
+        <td>Nombre de semaines de travail</td>
+        <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td>
+      </tr>
+      <tr>
+        <td>Effectif (nombre d'élèves)</td>
+        <td><input type="text" inputmode="numeric" id="e0" aria-label="Effectif pour 0 semaine"></td>
+        <td><input type="text" inputmode="numeric" id="e1" aria-label="Effectif pour 1 semaine"></td>
+        <td><input type="text" inputmode="numeric" id="e2" aria-label="Effectif pour 2 semaines"></td>
+        <td><input type="text" inputmode="numeric" id="e3" aria-label="Effectif pour 3 semaines"></td>
+        <td><input type="text" inputmode="numeric" id="e4" aria-label="Effectif pour 4 semaines"></td>
+        <td><input type="text" inputmode="numeric" id="e5" aria-label="Effectif pour 5 semaines"></td>
+        <td><input type="text" inputmode="numeric" id="e6" aria-label="Effectif pour 6 semaines"></td>
+      </tr>
+    </table>
+  </div>
+  <div class="item"><p>2.2. Calculer l'effectif total.</p>
+    <textarea id="r22" rows="2"></textarea></div>
+  <div class="item"><p>2.3. Calculer la fréquence (en %) du nombre d'élèves qui ont travaillé 5 semaines.</p>
+    <textarea id="r23" rows="2"></textarea></div>
+
+  <div class="appel"><div class="badge">A</div><div>Appel 1 : Appelez le professeur pour présenter vos réponses.</div></div>
+
+  <h2 class="q">Question 3 :</h2>
+  <div class="item"><p>3.1. Léa a calculé le nombre moyen de semaines de travail et elle a obtenu 14,2 semaines. Pourquoi peut-on dire que ce résultat est faux sans même faire de calcul ?</p>
+    <textarea id="r31" rows="3"></textarea></div>
+  <div class="item"><p>3.2. Calculer le nombre moyen de semaines de travail effectuées par les élèves. Arrondir le résultat au centième.</p>
+    <textarea id="r32" rows="4"></textarea></div>
+
+  <h2 class="q">Question 4 :</h2>
+  <div class="item noans"><p>On souhaite vérifier le résultat précédent à l'aide d'un tableur.</p></div>
+  <div class="item noans"><p>4.1. Dans le tableau ci-dessous, compléter la ligne 2.</p></div>
+
+  <div class="sheetbox">
+    <div class="sheetcap">Tableur : cliquer sur une cellule pour la remplir ; une formule commence par <code>=</code>.</div>
+    <div class="fbar"><span class="fname" id="fname">A1</span><span class="fx">fx</span><input type="text" id="fedit" autocomplete="off" spellcheck="false" aria-label="Barre de formule"></div>
+    <div class="scroll"><table class="ss" id="ss"></table></div>
+  </div>
+  <div class="item noans"><p>4.2. Quelle formule allez-vous saisir dans la cellule <code>B9</code> pour calculer le nombre moyen de semaines de travail ?</p></div>
+  <div class="choices">
+    <label><input type="checkbox" id="c1" class="persist"> =B5*B6</label>
+    <label><input type="checkbox" id="c2" class="persist"> =B6/B5</label>
+    <label><input type="checkbox" id="c3" class="persist"> =B6+B5</label>
+  </div>
+  <div class="item"><p>4.3. Indiquer le résultat obtenu.</p>
+    <textarea id="r43" rows="2"></textarea></div>
+
+  <div class="appel"><div class="badge">A</div><div>Appel 2 : Présentez au professeur le travail réalisé sur tableur.</div></div>
+
+  <h2 class="q">Question 5 :</h2>
+  <div class="item"><p>5.1. Comparer les résultats obtenus aux questions 3.2 et 4.3.</p>
+    <textarea id="r51" rows="3"></textarea></div>
+  <div class="item"><p>5.2. Répondre à la problématique.</p>
+    <textarea id="r52" rows="4"></textarea></div>
+
+  <div class="verif">
+    <button type="button" id="verifier">Vérifier les réponses</button>
+    <p id="verif-msg" role="status" aria-live="polite"></p>
+  </div>
+
+
+</main>
+
+<script>
+/* ---- Effectifs aléatoires (nouveau tirage à chaque chargement de la page) ---- */
+var DATA=[], TOTAL=0, WEEKS=0, MEAN=0, FREQ=0;
+(function(){
+  while(true){
+    var pool=[]; for(var v=6; v<=38; v++) pool.push(v);
+    var d=[];                                   // 7 effectifs distincts entre 6 et 38
+    for(var i=0;i<7;i++){ d.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+    var tot=d.reduce(function(a,b){return a+b;},0);
+    var wk=d.reduce(function(a,b,i){return a+i*b;},0);
+    var frac=(wk/tot*100)%1;
+    if(Math.abs(frac-0.5)<0.05) continue;       // évite les arrondis ambigus au centième
+    DATA=d; TOTAL=tot; WEEKS=wk; MEAN=wk/tot; FREQ=100*d[5]/tot; break;
+  }
+})();
+
+/* ---- Diagramme en bâtons ---- */
+(function(){
+  var data=DATA;
+  var W=560,H=490, L=60,R=540,T=30,B=430;
+  var ymax=40, xs=(R-L)/7, ys=(B-T)/ymax;
+  var s='';
+  // quadrillage : une ligne par unité, plus marquée tous les 5 et tous les 10
+  for(var v=0; v<=ymax; v++){
+    var y=B-v*ys;
+    var col=v%10===0?'#666':(v%5===0?'#999':'#d0d0d0');
+    var sw=v%10===0?1:(v%5===0?.8:.5);
+    s+='<line x1="'+L+'" x2="'+R+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="'+sw+'"/>';
+  }
+  for(var i=0;i<=7;i++){
+    var x=L+i*xs;
+    s+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+B+'" stroke="#777" stroke-width="1"/>';
+    for(var k=1;k<5&&i<7;k++){
+      var xx=x+k*xs/5;
+      s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+T+'" y2="'+B+'" stroke="#d6d6d6" stroke-width=".5"/>';
+    }
+  }
+  // axes
+  s+='<line x1="'+L+'" x2="'+L+'" y1="'+(T-8)+'" y2="'+B+'" stroke="#000" stroke-width="1.4"/>';
+  s+='<polygon points="'+L+','+(T-14)+' '+(L-3)+','+(T-6)+' '+(L+3)+','+(T-6)+'" fill="#000"/>';
+  s+='<line x1="'+L+'" x2="'+(R+8)+'" y1="'+B+'" y2="'+B+'" stroke="#000" stroke-width="1.4"/>';
+  s+='<polygon points="'+(R+14)+','+B+' '+(R+6)+','+(B-3)+' '+(R+6)+','+(B+3)+'" fill="#000"/>';
+  // bâtons
+  data.forEach(function(d,i){
+    var cx=L+(i+.5)*xs, bw=xs*.2;
+    s+='<rect x="'+(cx-bw/2)+'" y="'+(B-d*ys)+'" width="'+bw+'" height="'+(d*ys)+'" fill="#0000ee"/>';
+    s+='<text x="'+cx+'" y="'+(B+18)+'" text-anchor="middle" font-size="13" fill="#000">'+i+'</text>';
+  });
+  for(var t=0;t<=ymax;t++){
+    if(t%5===0){
+      s+='<text x="'+(L-8)+'" y="'+(B-t*ys+4)+'" text-anchor="end" font-size="13" fill="#000">'+t+'</text>';
+    }
+    s+='<line x1="'+(L-4)+'" x2="'+L+'" y1="'+(B-t*ys)+'" y2="'+(B-t*ys)+'" stroke="#000" stroke-width="1"/>';
+  }
+  s+='<text transform="translate(16 '+((T+B)/2)+') rotate(-90)" text-anchor="middle" font-size="13" fill="#000">Nombre d’élèves</text>';
+  s+='<text x="'+((L+R)/2)+'" y="'+(B+46)+'" text-anchor="middle" font-size="13" fill="#000">Nombre de semaines de travail</text>';
+  var svg=document.getElementById('chart');
+  svg.setAttribute('font-family','Georgia, serif');
+  svg.innerHTML=s;
+})();
+
+/* ---- Tableur ---- */
+(function(){
+  // Lignes 3, 8 et 10 masquées : la numérotation d'origine est conservée (B5, B6, B9 inchangés)
+  var COLS=['A','B','C','D','E','F','G','H'], VIS=[1,2,4,5,6,7,9], KEY='fiche-stat-ete-tableur-v2';
+  var DEF={A1:'Nombre de semaines de travail',A2:"Nombre d'élèves",
+    A5:"Nombre total d'élèves",B5:'=SUM(B2:H2)',
+    A6:'Nombre total de semaines de travail',
+    B6:'=B1*B2+C1*C2+D1*D2+E1*E2+F1*F2+G1*G2+H1*H2',A9:'Moyenne '};
+  COLS.slice(1).forEach(function(c,i){ DEF[c+'1']=String(i); }); // la ligne 2 est à compléter par l'élève
+  var raw={}, inputs={}, cur='A1';
+  Object.keys(DEF).forEach(function(k){raw[k]=DEF[k];});
+  function save(){} // pas de sauvegarde : les effectifs changent à chaque chargement
+
+  function num(str){
+    var t=String(str).trim().replace(',','.');
+    return (t!=='' && /^-?\d+(\.\d+)?$/.test(t)) ? parseFloat(t) : null;
+  }
+  function rangeCells(a,b){
+    var c1=a.charCodeAt(0),c2=b.charCodeAt(0),r1=+a.slice(1),r2=+b.slice(1),out=[];
+    for(var c=Math.min(c1,c2);c<=Math.max(c1,c2);c++)
+      for(var r=Math.min(r1,r2);r<=Math.max(r1,r2);r++) out.push(String.fromCharCode(c)+r);
+    return out;
+  }
+  // renvoie {t:'n'|'s'|'e'|'', v}
+  function value(ref,stack){
+    var r=raw[ref]; if(r===undefined||r==='') return {t:'',v:0};
+    if(String(r).charAt(0)!=='=') { var n=num(r); return n===null?{t:'s',v:r}:{t:'n',v:n}; }
+    if(stack.indexOf(ref)>=0) return {t:'e',v:'#REF!'};
+    stack=stack.concat(ref);
+    var expr=r.slice(1).toUpperCase().replace(/\s+/g,''), bad=null;
+    expr=expr.replace(/(SUM|SOMME|AVERAGE|MOYENNE)\(([A-H]\d+):([A-H]\d+)\)/g,function(_,fn,a,b){
+      var nums=[];
+      rangeCells(a,b).forEach(function(k){ var x=value(k,stack); if(x.t==='e') bad=x.v; else if(x.t==='n') nums.push(x.v); });
+      var sum=nums.reduce(function(p,q){return p+q;},0);
+      return '('+((fn==='SUM'||fn==='SOMME')?sum:(nums.length?sum/nums.length:NaN))+')';
+    });
+    if(bad) return {t:'e',v:bad};
+    expr=expr.replace(/\b([A-H])(\d+)\b/g,function(m){
+      var x=value(m,stack);
+      if(x.t==='e'){bad=x.v;return '0';}
+      if(x.t==='s'){bad='#VALEUR!';return '0';}
+      return '('+x.v+')';
+    });
+    if(bad) return {t:'e',v:bad};
+    expr=expr.replace(/,/g,'.').replace(/\^/g,'**');
+    if(!/^[0-9+\-*\/().\s*]*$/.test(expr)||expr==='') return {t:'e',v:'#NOM?'};
+    try{
+      var res=Function('"use strict";return ('+expr+')')();
+      if(typeof res!=='number'||isNaN(res)) return {t:'e',v:'#VALEUR!'};
+      if(!isFinite(res)) return {t:'e',v:'#DIV/0!'};
+      return {t:'n',v:res};
+    }catch(e){ return {t:'e',v:'Err:508'}; }
+  }
+  function fmt(x){
+    if(x.t==='') return '';
+    if(x.t==='n') return String(+x.v.toFixed(9)).replace('.',',');
+    return String(x.v);
+  }
+  function show(ref){
+    var inp=inputs[ref], x=value(ref,[]);
+    inp.value=fmt(x);
+    inp.classList.toggle('num',x.t==='n'||x.t==='e'&&false);
+    inp.classList.toggle('err',x.t==='e');
+  }
+  function refreshAll(except){
+    Object.keys(inputs).forEach(function(k){ if(k!==except) show(k); });
+  }
+  function select(ref){
+    cur=ref;
+    Object.keys(inputs).forEach(function(k){ inputs[k].parentNode.classList.toggle('sel',k===ref); });
+    document.getElementById('fname').textContent=ref;
+    document.getElementById('fedit').value=raw[ref]===undefined?'':raw[ref];
+  }
+  function commit(ref,val){
+    if(val===''||val===undefined) delete raw[ref]; else raw[ref]=val;
+    save(); refreshAll();
+  }
+  // construction
+  var tbl=document.getElementById('ss'), h='<colgroup><col style="width:32px"><col style="width:250px">';
+  for(var i=1;i<COLS.length;i++) h+='<col style="width:74px">';
+  h+='</colgroup><tr><th class="rh"></th>'+COLS.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>';
+  VIS.forEach(function(r){
+    h+='<tr><th class="rh">'+r+'</th>'+COLS.map(function(c){return '<td><input type="text" data-ref="'+c+r+'" autocomplete="off" spellcheck="false" aria-label="Cellule '+c+r+'"></td>';}).join('')+'</tr>';
+  });
+  tbl.innerHTML=h;
+  [].forEach.call(tbl.querySelectorAll('input'),function(inp){
+    var ref=inp.getAttribute('data-ref'); inputs[ref]=inp;
+    inp.addEventListener('focus',function(){
+      select(ref);
+      inp.value=raw[ref]===undefined?'':raw[ref]; inp.classList.remove('num');
+      setTimeout(function(){ try{inp.setSelectionRange(inp.value.length,inp.value.length);}catch(e){} },0);
+    });
+    inp.addEventListener('input',function(){ document.getElementById('fedit').value=inp.value; inp.parentNode.classList.remove('ok','ko'); });
+    inp.addEventListener('blur',function(){ commit(ref,inp.value); });
+    inp.addEventListener('keydown',function(e){
+      var c=ref.charAt(0), n=+ref.slice(1), tgt=null;
+      var vi=VIS.indexOf(n);
+      if(e.key==='Enter'||e.key==='ArrowDown') tgt=c+VIS[Math.min(VIS.length-1,vi+1)];
+      else if(e.key==='ArrowUp') tgt=c+VIS[Math.max(0,vi-1)];
+      else if(e.key==='Tab'&&!e.shiftKey){ var ci=COLS.indexOf(c); if(ci<COLS.length-1) tgt=COLS[ci+1]+n; }
+      else if(e.key==='Tab'&&e.shiftKey){ var cj=COLS.indexOf(c); if(cj>0) tgt=COLS[cj-1]+n; }
+      else if(e.key==='Escape'){ inp.value=raw[ref]===undefined?'':raw[ref]; inp.blur(); return; }
+      if(tgt){ e.preventDefault(); inputs[tgt].focus(); }
+    });
+  });
+  var fed=document.getElementById('fedit');
+  fed.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ e.preventDefault(); commit(cur,fed.value); inputs[cur].focus(); }
+  });
+  fed.addEventListener('blur',function(){ if(document.activeElement&&document.activeElement.parentNode&&document.activeElement.parentNode.tagName==='TD') return; commit(cur,fed.value); });
+  document.getElementById('reset').addEventListener('click',function(){
+    raw={}; Object.keys(DEF).forEach(function(k){raw[k]=DEF[k];});
+    save(); refreshAll(); select('A1');
+  });
+  window.__sheet={
+    raw:function(r){return raw[r]===undefined?'':String(raw[r]);},
+    val:function(r){return value(r,[]);},
+    mark:function(ref,c){ var td=inputs[ref]&&inputs[ref].parentNode; if(td){ td.classList.remove('ok','ko'); if(c) td.classList.add(c); } },
+    clear:function(){ Object.keys(inputs).forEach(function(k){ inputs[k].parentNode.classList.remove('ok','ko'); }); }
+  };
+  refreshAll(); select('A1');
+})();
+
+/* ---- Vérification des réponses ---- */
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘]/g,"'"); }
+  function nums(s){
+    return (String(s).match(/\d+(?:[.,]\d+)?/g)||[]).map(function(x){return parseFloat(x.replace(',','.'));});
+  }
+  function has(s,v,tol){ tol=tol||1e-9; return nums(s).some(function(n){return Math.abs(n-v)<=tol;}); }
+  function any(t,list){ return list.some(function(w){return t.indexOf(w)>=0;}); }
+
+  // Réponses qui doivent être rédigées en phrase complète (sujet + verbe)
+  var SENTENCE={r11:1,r12:1,r13:1,r31:1,r51:1,r52:1};
+  var VERBS=('est sont était étaient sera seront ont a avait avons avez ai as sommes êtes ' +
+    'doit doivent peut peuvent faut vaut valent fait font donne donnent reste restent ' +
+    'représente représentent correspond correspondent indique indiquent trouve trouvons obtient obtenons ' +
+    'calcule calculons remarque remarquons constate constatons compare comparons observe observons ' +
+    'varie varient travaille travaillent interroge interrogent vont va semble semblent devient deviennent ' +
+    'dépasse dépassent apparaît apparaissent contient contiennent permet permettent').split(' ');
+  var NOT_VERB_ENT=['souvent','comment','différent','différents','cent','présent','évident','pourcent','moment','argument',
+    'élément','éléments','document','documents','segment','pourcentage','enseignement','gouvernement'];
+  function isSentence(s){
+    var t=String(s).toLowerCase().replace(/[’‘]/g,"'");
+    var w=t.split(/[^a-zàâäçéèêëîïôöûùüÿœæ0-9]+/).filter(Boolean);
+    var words=w.filter(function(x){return !/^\d+$/.test(x);});
+    if(w.length<3||words.length<1) return false;
+    for(var i=1;i<w.length-0;i++){
+      var x=w[i];
+      var verb = VERBS.indexOf(x)>=0 ||
+        (/^[a-zàâäçéèêëîïôöûùüÿœæ]{5,}ent$/.test(x) && NOT_VERB_ENT.indexOf(x)<0 && !/ment$/.test(x));
+      if(verb && i<w.length-1) return true;   // quelque chose avant (sujet) et après (complément)
+    }
+    return false;
+  }
+
+  var ROUND2=Math.round(MEAN*100)/100;
+  var textChecks={
+    r11:function(s){ return norm(s).indexOf('eleve')>=0; },
+    r12:function(s){ var t=norm(s); return (t.indexOf('semaine')>=0&&t.indexOf('travaill')>=0&&t.indexOf('ete')>=0) || t.indexOf('enonce')>=0; },
+    r13:function(s){ return has(s,DATA[5]); },
+    r22:function(s){ return has(s,TOTAL); },
+    r23:function(s){ return nums(s).some(function(n){return Math.abs(n-FREQ)<=0.06;}); },
+    r31:function(s){ var t=norm(s); return has(s,6) && any(t,['entre','comprise','plus grand','maxim','depass','superieur','inferieur','plus que','au dela']); },
+    r32:function(s){ return has(s,ROUND2,1e-6); },
+    r43:function(s){ return nums(s).some(function(n){return Math.abs(n-MEAN)<=0.006;}); },
+    r51:function(s){ return any(norm(s),['identique','meme','egaux','egal','pareil','similaire','equivalent','concord']); },
+    r52:function(s){ return nums(s).some(function(n){return Math.abs(n-MEAN)<=0.006;}); }
+  };
+
+  function setState(el,ok){ el.classList.remove('ok','ko','warn'); el.classList.add(ok?'ok':'ko'); }
+  function clearAll(){
+    [].forEach.call(document.querySelectorAll('.ok,.ko,.warn'),function(e){ e.classList.remove('ok','ko','warn'); });
+    if(window.__sheet) window.__sheet.clear();
+    $('verif-msg').innerHTML='';
+  }
+
+  function verify(){
+    clearAll();
+    var errors=0, warns=0;
+    function mark(el,ok){ setState(el,ok); if(!ok) errors++; }
+
+    // Zones de texte et champs libres
+    Object.keys(textChecks).forEach(function(id){
+      var el=$(id);
+      if(!textChecks[id](el.value)) mark(el,false);
+      else if(SENTENCE[id] && !isSentence(el.value)){ el.classList.add('warn','field'); warns++; }
+      else mark(el,true);
+    });
+    // Tableau 2.1
+    DATA.forEach(function(v,i){
+      var el=$('e'+i), n=nums(el.value);
+      var ok = el.value.trim()!=='' && /^\s*\d+\s*$/.test(el.value) && parseInt(el.value,10)===v;
+      setState(el.parentNode,ok); setState(el,ok); if(!ok) errors++;
+    });
+    // 4.2 : seule la formule =B6/B5 doit être cochée
+    var boxes=[$('c1'),$('c2'),$('c3')], grp=document.querySelector('.choices');
+    var any_checked=boxes.some(function(b){return b.checked;});
+    var good = $('c2').checked && !$('c1').checked && !$('c3').checked;
+    boxes.forEach(function(b){ if(b.checked) setState(b.parentNode,b.id==='c2'); });
+    if(!any_checked) grp.classList.add('ko');
+    if(!good) errors++;
+    // Tableur : ligne 2 et formule en B9
+    var S=window.__sheet;
+    if(S){
+      ['B','C','D','E','F','G','H'].forEach(function(c,i){
+        var r=S.raw(c+'2').trim(), ok=/^\d+$/.test(r)&&parseInt(r,10)===DATA[i];
+        S.mark(c+'2',ok?'ok':'ko'); if(!ok) errors++;
+      });
+      var f=S.raw('B9').toUpperCase().replace(/\s+/g,''), v=S.val('B9');
+      var okB9 = f==='=B6/B5' || (f.charAt(0)==='=' && v.t==='n' && Math.abs(v.v-MEAN)<1e-6);
+      S.mark('B9',okB9?'ok':'ko'); if(!okB9) errors++;
+    }
+
+    var m=$('verif-msg'); m.innerHTML='';
+    function line(cls,txt){ var s=document.createElement('span'); s.className=cls; s.textContent=txt; m.appendChild(s); }
+    if(errors>0) line('bad','Il y a plusieurs erreurs à corriger.');
+    if(warns>0) line('warn','Les réponses en orange ne sont pas correctement rédigées.');
+    if(errors===0&&warns===0) line('good','Bravo, toutes les réponses sont correctes !');
+  }
+
+  $('verifier').addEventListener('click',verify);
+  $('reset').addEventListener('click',clearAll);
+  // une réponse modifiée perd sa coloration
+  document.addEventListener('input',function(e){
+    var t=e.target; if(!t||!t.classList) return;
+    t.classList.remove('ok','ko','warn'); if(t.parentNode&&t.parentNode.classList) t.parentNode.classList.remove('ok','ko');
+  });
+  document.addEventListener('change',function(e){
+    var t=e.target; if(t&&t.type==='checkbox'){ t.parentNode.classList.remove('ok','ko'); var g=t.closest('.choices'); if(g) g.classList.remove('ko'); }
+  });
+})();
+
+/* ---- Effacer les réponses ---- */
+(function(){
+  var fields=[].slice.call(document.querySelectorAll('textarea[id], input[type=text][id], input.persist'))
+    .filter(function(f){ return !f.closest('.sheetbox'); });
+  document.getElementById('reset').addEventListener('click',function(){
+    fields.forEach(function(f){ if(f.type==='checkbox') f.checked=false; else f.value=''; });
+  });
+})();
+</script>
+</body>
+</html>
