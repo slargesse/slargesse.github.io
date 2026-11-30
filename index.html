@@ -88,8 +88,8 @@
   textarea.dots{
     resize:vertical; line-height:28px; padding:0 8px; min-height:58px;
     background-color:var(--field-bg);
-    background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 26px, var(--dots) 26px, var(--dots) 28px);
-    background-attachment:local;
+    background-image:radial-gradient(circle at 3px 26px, var(--dots) 0.9px, transparent 1.3px);
+    background-size:6px 28px; background-repeat:repeat; background-attachment:local;
     border-bottom:none; border-radius:3px;
   }
   input.dots:focus, textarea.dots:focus{background-color:var(--field-focus); box-shadow:0 0 0 2px rgba(31,79,168,.25);}
@@ -201,7 +201,7 @@
     .page{box-shadow:none; margin:0; max-width:none; width:210mm; min-height:297mm; page-break-after:always; padding:14mm 18mm;}
     .toolbar{display:none}
     input.dots, textarea.dots, table.t td input{background:transparent !important}
-    textarea.dots{background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 26px, #888 26px, #888 28px) !important; resize:none}
+    textarea.dots{background-image:radial-gradient(circle at 3px 26px, #777 0.9px, transparent 1.3px) !important; background-size:6px 28px !important; resize:none}
     canvas#schema{border:none}
   }
 </style>
