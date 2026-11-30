@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP – Comment varie le niveau sonore avec la distance ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --muted:#555;
+    --dots:#8a8a8a;
+    --red:#b3161b;
+    --field-bg:#f1f6ff;
+    --field-focus:#e2edff;
+    --accent:#1f4fa8;
+  }
+  *{box-sizing:border-box}
+  html{background:#d9dce1}
+  body{
+    margin:0; padding:24px 12px 48px;
+    font-family:"STIX Two Text","Latin Modern Roman","Computer Modern",Georgia,"Times New Roman",serif;
+    color:var(--ink); font-size:15px; line-height:1.4;
+  }
+  .page{
+    width:100%; max-width:794px; min-height:1123px;
+    margin:0 auto 28px; background:#fff;
+    box-shadow:0 2px 14px rgba(0,0,0,.25);
+    padding:44px 56px 48px; position:relative;
+    display:flex; flex-direction:column;
+  }
+  .page-body{flex:1}
+
+
+  /* ---------- titre page 1 ---------- */
+  .title-box{
+    position:relative; border:1px solid #444;
+    padding:14px 10px 12px; margin-top:12px; margin-bottom:30px; text-align:center;
+    border-radius:0;
+  }
+  .title-box .chap{
+    position:absolute; top:-10px; left:12px; background:#fff; padding:0 8px;
+    font-style:italic; font-size:12.5px;
+  }
+  .title-box h1{
+    margin:0; font-size:24px; letter-spacing:.01em; font-weight:700; line-height:1.15;
+  }
+
+  /* ---------- nom / prénom ---------- */
+  .identity{display:flex; gap:22px; align-items:baseline; margin-bottom:26px;}
+  .identity label{display:flex; align-items:baseline; gap:8px; flex:1; font-weight:700;}
+  .identity input{flex:1; min-width:0;}
+
+  h2.situation{text-align:center; font-size:19px; font-weight:600; margin:0 0 14px;}
+  .intro p{margin:0; text-indent:1.4em; text-align:justify;}
+
+  .problem{margin:16px 0 22px; display:flex; gap:6px; align-items:flex-start;}
+  .problem .q{
+    color:var(--red); font-size:34px; font-weight:700; line-height:1; margin-top:-2px;
+    font-family:"STIX Two Text",serif; width:20px; text-align:center; position:relative;
+  }
+  .problem .q::after{content:""; display:block; width:2px; height:8px; background:var(--red); margin:3px auto 0;}
+  .problem .t strong:first-child{font-weight:700;}
+  .problem .t em{display:block; margin-top:6px; font-weight:700;}
+
+  /* ---------- questions ---------- */
+  .question{margin:26px 0 0;}
+  .question h3{
+    margin:0 0 4px; font-size:14px; font-style:italic; font-weight:700;
+  }
+  .sub{padding-left:22px; margin:2px 0;}
+  .sub .num{display:inline-block; width:34px; margin-left:-0px;}
+  .subline{display:flex; gap:0; margin-top:3px}
+  .subline .num{flex:0 0 36px;}
+  .subline .txt{flex:1}
+  .answer{padding-left:36px; margin:8px 0 6px;}
+  .answer.flush{padding-left:22px;}
+
+  /* ---------- zones de réponse ---------- */
+  input.dots, textarea.dots{
+    width:100%; display:block; font:inherit; color:var(--accent);
+    background:var(--field-bg) ; border:none; border-radius:3px 3px 0 0;
+    border-bottom:2px dotted var(--dots);
+    padding:3px 6px; outline:none; transition:background .15s;
+  }
+  textarea.dots{
+    resize:vertical; line-height:28px; padding:0 8px; min-height:58px;
+    background-color:var(--field-bg);
+    background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 26px, var(--dots) 26px, var(--dots) 28px);
+    background-attachment:local;
+    border-bottom:none; border-radius:3px;
+  }
+  input.dots:focus, textarea.dots:focus{background-color:var(--field-focus); box-shadow:0 0 0 2px rgba(31,79,168,.25);}
+  .identity input.dots{padding:2px 6px}
+
+  .block-title{font-weight:700; margin:16px 0 4px;}
+  .indent{padding-left:22px}
+
+  /* ---------- protocole / schéma ---------- */
+  .protocol{
+    display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:18px; padding-left:22px;
+  }
+  .protocol .col-left{padding-right:14px; border-right:1px solid #444;}
+  .protocol .col-right{padding-left:14px;}
+  .protocol .block-title{margin-top:0}
+  .draw-wrap{position:relative;}
+  canvas#schema{
+    display:block; width:100%; height:340px; background:#fff;
+    border:1px dashed #9aa7bd; border-radius:4px; touch-action:none; cursor:crosshair;
+    background-image:
+      linear-gradient(to right, rgba(31,79,168,.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(31,79,168,.07) 1px, transparent 1px);
+    background-size:20px 20px;
+  }
+  canvas#schema.erasing{cursor:cell}
+  .toolbar{
+    display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:6px;
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px;
+  }
+  .toolbar button{
+    font:inherit; border:1px solid #b5bccb; background:#f7f8fb; color:#222;
+    border-radius:5px; padding:4px 8px; cursor:pointer;
+  }
+  .toolbar button:hover{background:#e9edf6}
+  .toolbar button[aria-pressed="true"]{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .swatch{width:20px; height:20px; padding:0 !important; border-radius:50% !important; border:2px solid #fff !important; box-shadow:0 0 0 1px #8b93a5;}
+  .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent) !important; background-clip:padding-box;}
+  .toolbar select{font:inherit; border:1px solid #b5bccb; border-radius:5px; padding:3px 4px; background:#f7f8fb;}
+  .toolbar .sep{width:1px; height:18px; background:#ccd;}
+
+  /* ---------- schéma fourni (question 3) ---------- */
+  figure.setup{margin:10px 0 8px; text-align:center;}
+  figure.setup img{width:min(430px,88%); height:auto;}
+  ol.steps{list-style:none; margin:0; padding:0;}
+  ol.steps li{display:flex; padding-left:22px; margin:3px 0;}
+  ol.steps li .num{flex:0 0 36px;}
+
+  /* ---------- tableaux ---------- */
+  table.t{
+    border-collapse:collapse; margin:8px 0 6px 22px; width:calc(100% - 22px); font-size:14.5px;
+    table-layout:fixed;
+  }
+  table.t th, table.t td{border:1px solid #333; padding:0; text-align:center; height:30px;}
+  table.t th{font-weight:400; padding:4px 8px; text-align:left;}
+  table.t th:first-child, table.t td:first-child{width:46%;}
+  table.t td.val{padding:4px}
+  table.t td input{
+    width:100%; height:100%; min-height:28px; border:none; text-align:center; font:inherit; color:var(--accent);
+    background:var(--field-bg); outline:none;
+  }
+  table.t td input:focus{background:var(--field-focus); box-shadow:inset 0 0 0 2px rgba(31,79,168,.35);}
+  table.t td.given{background:#fafafa;}
+
+
+  /* ---------- vérification ---------- */
+  .dots[data-s="ok"], table.t td input[data-s="ok"]{background-color:#c9ecd0 !important; box-shadow:inset 0 0 0 2px #2e9e4f;}
+  .dots[data-s="ko"], table.t td input[data-s="ko"]{background-color:#f7caca !important; box-shadow:inset 0 0 0 2px #c0272d;}
+  .dots[data-s="warn"], table.t td input[data-s="warn"]{background-color:#ffe2b8 !important; box-shadow:inset 0 0 0 2px #e08a00;}
+  canvas#schema[data-s="ok"]{border:2px solid #2e9e4f; background-color:#e3f6e7;}
+  canvas#schema[data-s="ko"]{border:2px solid #c0272d; background-color:#fbe3e3;}
+  canvas#schema[data-s="warn"]{border:2px solid #e08a00; background-color:#fff0d9;}
+  canvas#schema[data-s="na"]{border:2px solid #6b7fa8; background-color:#e8edf7;}
+  .hint{font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; margin:3px 0 0; padding-left:2px;}
+  .hint.ko{color:#a01d22} .hint.warn{color:#9a5b00} .hint.ok{color:#1f7a3c} .hint.na{color:#3d5282}
+  .verify-bar{margin-top:34px; padding-top:20px; border-top:1px solid #bbb; text-align:center;
+    font-family:"Helvetica Neue",Arial,sans-serif;}
+  .verify-bar button#verify{
+    font:inherit; font-size:15px; font-weight:600; background:var(--accent); color:#fff; border:none;
+    border-radius:8px; padding:11px 24px; cursor:pointer; box-shadow:0 2px 0 #163a7d;
+  }
+  .verify-bar button#verify:hover{background:#1a4592}
+  .verify-bar button#verify:disabled{opacity:.6; cursor:wait}
+  #result{margin:16px auto 0; max-width:620px; padding:12px 16px; border-radius:8px; text-align:left; font-size:14.5px; line-height:1.45; display:none;}
+  #result.ok{display:block; background:#d7f1dc; border:1px solid #2e9e4f; color:#14532d}
+  #result.ko{display:block; background:#fbdcdc; border:1px solid #c0272d; color:#7f1d1d}
+  #result.warn{display:block; background:#ffe8c4; border:1px solid #e08a00; color:#6b3f00}
+  #result .score{display:block; margin-top:4px; font-size:13px; opacity:.85}
+  .text-input{position:absolute; z-index:5; border:1px dashed var(--accent); background:rgba(255,255,255,.92);
+    font:16px "Helvetica Neue",Arial,sans-serif; padding:0 3px; outline:none; min-width:90px;}
+  @media print{ .verify-bar{display:none} }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:720px){
+    body{padding:10px 0 30px; font-size:14.5px;}
+    .page{padding:28px 18px 28px; min-height:auto; box-shadow:none; margin-bottom:12px}
+    .identity{gap:10px; font-size:13.5px}
+    .protocol{grid-template-columns:1fr; padding-left:0}
+    .protocol .col-left{border-right:none; padding-right:0; border-bottom:1px solid #444; padding-bottom:14px; margin-bottom:14px;}
+    .protocol .col-right{padding-left:0}
+    table.t{font-size:12.5px;}
+    table.t th{padding:3px 4px}
+    canvas#schema{height:300px}
+  }
+
+  /* ---------- impression ---------- */
+  @page{size:A4; margin:0}
+  @media print{
+    html,body{background:#fff; padding:0}
+    .page{box-shadow:none; margin:0; max-width:none; width:210mm; min-height:297mm; page-break-after:always; padding:14mm 18mm;}
+    .toolbar{display:none}
+    input.dots, textarea.dots, table.t td input{background:transparent !important}
+    textarea.dots{background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 26px, #888 26px, #888 28px) !important; resize:none}
+    canvas#schema{border:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="page" id="p1">
+  <div class="page-body">
+
+    <div class="title-box">
+      <span class="chap">Chapitre 1 : Quelles sont les caractéristiques d’un son ?</span>
+      <h1>3. PRÉPARATION À L’ÉVALUATION</h1>
+    </div>
+
+    <div class="identity">
+      <label>Nom : <input class="dots" type="text" data-k="nom" autocomplete="family-name" aria-label="Nom"></label>
+      <label>Prénom : <input class="dots" type="text" data-k="prenom" autocomplete="given-name" aria-label="Prénom"></label>
+    </div>
+
+    <h2 class="situation">Comment varie le niveau sonore avec la distance&#8239;?</h2>
+
+    <div class="intro">
+      <p>Madame Aude Besselle souhaite acheter un lave-vaisselle. La principale caractéristique qui retient son attention est le niveau sonore de l’appareil. Elle souhaite l’utiliser la nuit et veut donc qu’il soit le plus silencieux possible.</p>
+      <p>En magasin, elle voit des lave-vaisselle dont le niveau sonore varie de 43 à 53&nbsp;dB.</p>
+      <p>Le vendeur lui conseille d’acheter celui à 43&nbsp;dB. Il lui affirme que le niveau sonore perçu à une distance de 16&nbsp;m est inférieur à 20&nbsp;dB.</p>
+      <p>Madame Besselle se demande si le vendeur lui dit la vérité.</p>
+    </div>
+
+    <div class="problem">
+      <div class="q" aria-hidden="true">?</div>
+      <div class="t">
+        <strong>Problématique&nbsp;:</strong>
+        <em>Comment vérifier la diminution du niveau sonore selon la distance&#8239;?</em>
+      </div>
+    </div>
+
+    <!-- Question 1 -->
+    <div class="question">
+      <h3>Question 1&nbsp;: S’approprier la situation.</h3>
+
+      <div class="subline"><span class="num">1.1.</span><span class="txt">Quel appareil Mme Besselle souhaite-t-elle acheter&#8239;? Quel est son critère de choix&#8239;?</span></div>
+      <div class="answer"><textarea class="dots" rows="2" data-k="q1_1" aria-label="Réponse 1.1"></textarea></div>
+
+      <div class="subline"><span class="num">1.2.</span><span class="txt">Quel est le niveau sonore du lave-vaisselle le plus silencieux&#8239;?</span></div>
+      <div class="answer"><input class="dots" type="text" data-k="q1_2" aria-label="Réponse 1.2"></div>
+
+      <div class="subline"><span class="num">1.3.</span><span class="txt">D’après le vendeur, quel sera le niveau sonore perçu à une distance de 16&#8239;m&#8239;?</span></div>
+      <div class="answer"><input class="dots" type="text" data-k="q1_3" aria-label="Réponse 1.3"></div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question">
+      <h3>Question 2&nbsp;: Analyser −Raisonner.</h3>
+      <div class="indent">Proposer une expérience qui peut permettre, avec le matériel du labo, de trouver le lien entre le niveau sonore et la distance.</div>
+
+      <div class="indent"><div class="block-title">Matériel&nbsp;:</div>
+        <textarea class="dots" rows="2" data-k="q2_materiel" aria-label="Matériel"></textarea>
+      </div>
+
+      <div class="protocol">
+        <div class="col-left">
+          <div class="block-title">Protocole expérimental&nbsp;:</div>
+          <textarea class="dots" rows="10" data-k="q2_protocole" aria-label="Protocole expérimental" style="min-height:282px"></textarea>
+        </div>
+        <div class="col-right">
+          <div class="block-title">Schéma&nbsp;:</div>
+          <div class="draw-wrap">
+            <canvas id="schema" aria-label="Zone de dessin pour le schéma"></canvas>
+          </div>
+          <div class="toolbar" role="toolbar" aria-label="Outils de dessin">
+            <button type="button" id="tool-pen" aria-pressed="true" title="Crayon">✏️ Crayon</button>
+            <button type="button" id="tool-text" aria-pressed="false" title="Ajouter du texte (clique dans le schéma)">🔤 Texte</button>
+            <button type="button" id="tool-eraser" aria-pressed="false" title="Gomme">🧽 Gomme</button>
+            <span class="sep"></span>
+            <button type="button" class="swatch" data-color="#111111" style="background:#111111" aria-pressed="true" title="Noir"></button>
+            <button type="button" class="swatch" data-color="#1f4fa8" style="background:#1f4fa8" aria-pressed="false" title="Bleu"></button>
+            <button type="button" class="swatch" data-color="#c0272d" style="background:#c0272d" aria-pressed="false" title="Rouge"></button>
+            <button type="button" class="swatch" data-color="#1e8a4c" style="background:#1e8a4c" aria-pressed="false" title="Vert"></button>
+            <span class="sep"></span>
+            <select id="size" aria-label="Épaisseur du trait">
+              <option value="2">Fin</option>
+              <option value="4" selected>Moyen</option>
+              <option value="8">Épais</option>
+            </select>
+            <span class="sep"></span>
+            <button type="button" id="undo" title="Annuler le dernier trait">↶ Annuler</button>
+            <button type="button" id="clear" title="Tout effacer">🗑 Effacer tout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page" id="p2">
+  <div class="page-body">
+
+    <!-- Question 3 -->
+    <div class="question" style="margin-top:0">
+      <h3>Question 3&nbsp;: Réaliser</h3>
+      <ol class="steps">
+        <li><span class="num">3.1.</span><span>Brancher en série le haut-parleur, l’interrupteur et le GBF (Générateur Basse Fréquence).</span></li>
+        <li><span class="num">3.2.</span><span>Placer le sonomètre à 5&#8239;cm du haut-parleur.</span></li>
+      </ol>
+
+      <figure class="setup">
+        <img src="schema-montage.jpg" alt="Montage : un GBF relié à un haut-parleur par un interrupteur, et un sonomètre placé à 5 cm du haut-parleur">
+      </figure>
+
+      <ol class="steps">
+        <li><span class="num">3.3.</span><span>Régler le GBF en mode sinusoïdal avec une fréquence de 250&#8239;Hz.</span></li>
+        <li><span class="num">3.4.</span><span>Régler l’amplitude de la tension pour que le niveau sonore soit d’environ 80&#8239;dB.</span></li>
+        <li><span class="num">3.5.</span><span>Déplacer le sonomètre à 10&#8239;cm. Noter la nouvelle valeur du niveau sonore.</span></li>
+        <li><span class="num">3.6.</span><span>Continuer l’expérience en complétant le tableau.</span></li>
+      </ol>
+
+      <table class="t">
+        <tr><th>Distance entre le haut-parleur et le sonomètre (cm)</th><td class="given">5</td><td class="given">10</td><td class="given">20</td><td class="given">40</td></tr>
+        <tr><th>Niveau sonore (dB)</th>
+          <td class="val"><input type="text" inputmode="decimal" data-k="t1_5" aria-label="Niveau sonore à 5 cm"></td>
+          <td class="val"><input type="text" inputmode="decimal" data-k="t1_10" aria-label="Niveau sonore à 10 cm"></td>
+          <td class="val"><input type="text" inputmode="decimal" data-k="t1_20" aria-label="Niveau sonore à 20 cm"></td>
+          <td class="val"><input type="text" inputmode="decimal" data-k="t1_40" aria-label="Niveau sonore à 40 cm"></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question">
+      <h3>Question 4&nbsp;: Observation.</h3>
+      <div class="indent">Comment évolue le niveau sonore lorsque la distance est doublée&#8239;?</div>
+      <div class="answer flush" style="margin-top:8px"><textarea class="dots" rows="2" data-k="q4" aria-label="Réponse question 4"></textarea></div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question">
+      <h3>Question 5&nbsp;: Conclusion.</h3>
+      <div class="subline" style="padding-left:22px"><span class="num">5.1.</span><span class="txt">Pour se replacer dans le contexte de madame Besselle, compléter le tableau suivant.</span></div>
+
+      <table class="t" style="margin-top:8px">
+        <tr><th>Distance entre le lave-vaisselle et l’oreille (m)</th><td class="given">1</td><td class="given">2</td><td class="given">4</td><td class="given">8</td><td class="given">16</td></tr>
+        <tr><th>Niveau sonore (dB)</th>
+          <td class="given">43</td>
+          <td class="val"><input type="text" inputmode="decimal" data-k="t2_2" aria-label="Niveau sonore à 2 m"></td>
+          <td class="val"><input type="text" inputmode="decimal" data-k="t2_4" aria-label="Niveau sonore à 4 m"></td>
+          <td class="val"><input type="text" inputmode="decimal" data-k="t2_8" aria-label="Niveau sonore à 8 m"></td>
+          <td class="val"><input type="text" inputmode="decimal" data-k="t2_16" aria-label="Niveau sonore à 16 m"></td>
+        </tr>
+      </table>
+
+      <div class="subline" style="padding-left:22px; margin-top:12px"><span class="num">5.2.</span><span class="txt">L’expérience réalisée permet-elle de confirmer l’affirmation du vendeur&#8239;?</span></div>
+      <div class="answer"><textarea class="dots" rows="2" data-k="q5_2" aria-label="Réponse 5.2"></textarea></div>
+    </div>
+
+    <div class="verify-bar">
+      <button type="button" id="verify">Vérifier les réponses</button>
+      <div id="result" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+(function(){
+  /* ---------- sauvegarde légère des réponses (confort, par navigateur) ---------- */
+  var KEY = "tp-acoustique-niveau-sonore-v1";
+  var state = {fields:{}, strokes:[]};
+  try { var raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  document.querySelectorAll("[data-k]").forEach(function(el){
+    var k = el.getAttribute("data-k");
+    if (state.fields && state.fields[k] != null) el.value = state.fields[k];
+    el.addEventListener("input", function(){ state.fields[k] = el.value; save(); clearStatus(el); });
+  });
+
+  /* ---------- zone de dessin ---------- */
+  var canvas = document.getElementById("schema");
+  var ctx = canvas.getContext("2d");
+  var strokes = Array.isArray(state.strokes) ? state.strokes : []; // coordonnées normalisées (0–1)
+  var tool = "pen", color = "#111111", size = 4;
+  var current = null, dpr = 1, W = 0, H = 0;
+
+  function resize(){
+    var r = canvas.getBoundingClientRect();
+    dpr = window.devicePixelRatio || 1;
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    redraw();
+  }
+  function drawStroke(s){
+    if (s.type === "text"){
+      ctx.save(); ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = s.color; ctx.font = s.fs + 'px "Helvetica Neue",Arial,sans-serif'; ctx.textBaseline = "top";
+      ctx.fillText(s.text, s.x*W, s.y*H); ctx.restore(); return;
+    }
+    var pts = s.pts; if (!pts.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation = s.erase ? "destination-out" : "source-over";
+    ctx.strokeStyle = s.color; ctx.fillStyle = s.color;
+    ctx.lineWidth = s.size; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    if (pts.length === 1){
+      ctx.beginPath(); ctx.arc(pts[0][0]*W, pts[0][1]*H, s.size/2, 0, Math.PI*2); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.moveTo(pts[0][0]*W, pts[0][1]*H);
+      for (var i=1;i<pts.length-1;i++){
+        var mx=(pts[i][0]+pts[i+1][0])/2*W, my=(pts[i][1]+pts[i+1][1])/2*H;
+        ctx.quadraticCurveTo(pts[i][0]*W, pts[i][1]*H, mx, my);
+      }
+      var l = pts[pts.length-1]; ctx.lineTo(l[0]*W, l[1]*H);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function redraw(){
+    ctx.clearRect(0,0,W,H);
+    strokes.forEach(drawStroke);
+    if (current) drawStroke(current);
+  }
+  function pos(e){
+    var r = canvas.getBoundingClientRect();
+    return [Math.min(1,Math.max(0,(e.clientX - r.left)/r.width)), Math.min(1,Math.max(0,(e.clientY - r.top)/r.height))];
+  }
+  canvas.addEventListener("pointerdown", function(e){
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    e.preventDefault();
+    if (tool === "text"){ openText(e); return; }
+    try { canvas.setPointerCapture(e.pointerId); } catch(_){}
+    var erase = tool === "eraser";
+    current = {color:color, size: erase ? size*4 : size, erase:erase, pts:[pos(e)]};
+    redraw();
+  });
+  canvas.addEventListener("pointermove", function(e){
+    if (!current) return;
+    e.preventDefault();
+    var evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [e];
+    evs.forEach(function(ev){ current.pts.push(pos(ev)); });
+    redraw();
+  });
+  function end(e){
+    if (!current) return;
+    strokes.push(current); current = null;
+    state.strokes = strokes; save(); redraw(); clearStatus(canvas);
+  }
+  canvas.addEventListener("pointerup", end);
+  canvas.addEventListener("pointercancel", end);
+  canvas.addEventListener("pointerleave", function(e){ if (current && !(e.buttons)) end(e); });
+
+  /* outils */
+  var penBtn = document.getElementById("tool-pen"), eraBtn = document.getElementById("tool-eraser"), txtBtn = document.getElementById("tool-text");
+  function setTool(t){
+    tool = t;
+    penBtn.setAttribute("aria-pressed", t==="pen");
+    eraBtn.setAttribute("aria-pressed", t==="eraser");
+    txtBtn.setAttribute("aria-pressed", t==="text");
+    canvas.classList.toggle("erasing", t==="eraser");
+    canvas.style.cursor = t==="text" ? "text" : "";
+  }
+  penBtn.addEventListener("click", function(){ setTool("pen"); });
+  eraBtn.addEventListener("click", function(){ setTool("eraser"); });
+  txtBtn.addEventListener("click", function(){ setTool("text"); });
+
+  /* texte posé dans le schéma */
+  var FS = {"2":14, "4":18, "8":24};
+  var textBox = null;
+  function commitText(){
+    if (!textBox) return;
+    var box = textBox; textBox = null;
+    var v = box.input.value.trim();
+    box.input.remove();
+    if (!v) return;
+    strokes.push({type:"text", text:v, color:color, fs:box.fs, x:(box.left+4)/W, y:(box.top+1)/H});
+    state.strokes = strokes; save(); redraw(); clearStatus(canvas);
+  }
+  function openText(e){
+    commitText();
+    var wrap = canvas.parentNode, wr = wrap.getBoundingClientRect();
+    var fs = FS[String(size)] || 18;
+    var left = Math.max(0, Math.min(e.clientX - wr.left, wr.width - 100));
+    var top = Math.max(0, e.clientY - wr.top - fs/2);
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.className = "text-input"; inp.setAttribute("aria-label","Texte à ajouter au schéma");
+    inp.style.left = left+"px"; inp.style.top = top+"px"; inp.style.fontSize = fs+"px"; inp.style.color = color;
+    inp.style.width = Math.max(90, Math.min(220, wr.width-left-4))+"px";
+    wrap.appendChild(inp);
+    textBox = {input:inp, left:left, top:top, fs:fs};
+    inp.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter"){ ev.preventDefault(); commitText(); }
+      else if (ev.key === "Escape"){ ev.preventDefault(); inp.value = ""; commitText(); }
+    });
+    inp.addEventListener("blur", commitText);
+    setTimeout(function(){ inp.focus(); }, 0);
+  }
+  document.querySelectorAll(".swatch").forEach(function(b){
+    b.addEventListener("click", function(){
+      color = b.getAttribute("data-color");
+      document.querySelectorAll(".swatch").forEach(function(o){ o.setAttribute("aria-pressed", o===b); });
+      setTool("pen");
+    });
+  });
+  document.getElementById("size").addEventListener("change", function(e){ size = parseInt(e.target.value,10); });
+  document.getElementById("undo").addEventListener("click", function(){
+    strokes.pop(); state.strokes = strokes; save(); redraw(); clearStatus(canvas);
+  });
+  document.getElementById("clear").addEventListener("click", function(){
+    if (!strokes.length) return;
+    strokes.length = 0; state.strokes = strokes; save(); redraw(); clearStatus(canvas);
+  });
+
+
+  /* =====================  VÉRIFICATION DES RÉPONSES  ===================== */
+  var TOL_T1 = 0.10;   // tolérance de 10 % pour le tableau 3.6
+  var TOL_T2 = 0;      // tableau 5.1 : valeurs exactes
+  var verifyBtn = document.getElementById("verify"), resultEl = document.getElementById("result");
+
+  function norm(t){ return (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[’']/g," ").replace(/\s+/g," ").trim(); }
+  function nums(t){ var m = (t||"").replace(/(\d)\s*,\s*(\d)/g,"$1.$2").match(/\d+(?:\.\d+)?/g) || []; return m.map(Number); }
+  function isSentence(raw){
+    var t = (raw||"").trim(); if (!t) return false;
+    var f = t.charAt(0); if (f === f.toLowerCase()) return false;       // majuscule initiale
+    if (!/[.!?…]$/.test(t)) return false;                                 // ponctuation finale
+    return t.split(/\s+/).length >= 5;                                    // au moins 5 mots
+  }
+  function R(s,hint){ return {s:s, hint:hint||""}; }
+  function textRule(raw, contentOk){
+    if (!raw.trim()) return R("ko","Réponse manquante.");
+    if (!contentOk) return R("ko","Réponse incorrecte ou incomplète.");
+    if (!isSentence(raw)) return R("warn","Réponse juste, mais rédige une phrase complète (majuscule, phrase construite, point final).");
+    return R("ok");
+  }
+  function listRule(raw, ok, msg){
+    if (!raw.trim()) return R("ko","Réponse manquante.");
+    return ok ? R("ok") : R("ko", msg || "Réponse incorrecte ou incomplète.");
+  }
+  function numCell(ref, tol){
+    return function(raw){
+      var x = parseFloat((raw||"").replace(",",".").replace(/[^\d.\-]/g,""));
+      if (isNaN(x)) return R("ko");
+      return Math.abs(x-ref) <= Math.abs(ref)*tol + 1e-9 ? R("ok") : R("ko");
+    };
+  }
+  function allIn(arr, allowed){ return arr.every(function(x){ return allowed.indexOf(x) > -1; }); }
+
+  var RULES = {
+    q1_1: function(v){ var n=norm(v); return textRule(v, /lave[\s-]*vaisselle/.test(n) && /(sonore|silencieu|bruit|decibel)/.test(n)); },
+    q1_2: function(v){ var a=nums(v); return textRule(v, a.indexOf(43)>-1 && allIn(a,[43])); },
+    q1_3: function(v){ var a=nums(v); return textRule(v, a.indexOf(20)>-1 && allIn(a,[16,20])); },
+    q2_materiel: function(v){ var n=norm(v);
+      return listRule(v, /\bgbf\b|generateur/.test(n) && /haut[\s-]*parleur|\bhp\b|enceinte/.test(n) && /sonometre/.test(n),
+        "Il manque du matériel dans ta liste."); },
+    q2_protocole: function(v){ var n=norm(v);
+      var branch = /(branch|relie|connect|mont(e|er|age)\b|circuit|serie)/.test(n) && /(haut|gbf|generateur)/.test(n);
+      var place  = /sonometre/.test(n);
+      var mesure = /(mesur|relev|note|noter|lire|lis\b|valeur|niveau sonore)/.test(n);
+      var varie  = /(deplac|eloign|recul|rapproch|varie|variation|changer|change |plusieurs|differente|augment)/.test(n);
+      return listRule(v, branch && place && mesure && varie, "Il manque des étapes dans ton protocole."); },
+    q4: function(v){ var n=norm(v), a=nums(v);
+      return textRule(v, /(diminu|baiss|decroi|reduit|reduc|perd|chute|moins)/.test(n) && !/augment/.test(n) && a.indexOf(6)>-1); },
+    q5_2: function(v){ var n=norm(v), a=nums(v);
+      if (!v.trim()) return R("ko","Réponse manquante.");
+      var yes = /(^|\b)(oui|confirm)/.test(n) && !/\bnon\b/.test(n);
+      if (!yes) return R("ko","Réponse incorrecte ou incomplète.");
+      if (a.indexOf(19) > -1) return isSentence(v) ? R("ok") : R("warn","Réponse juste, mais rédige une phrase complète (majuscule, phrase construite, point final).");
+      return R("warn","Ta conclusion est juste, mais justifie-la dans une phrase complète en t’appuyant sur les valeurs du tableau.");
+    },
+    t1_5: numCell(80,TOL_T1), t1_10: numCell(74,TOL_T1), t1_20: numCell(68,TOL_T1), t1_40: numCell(62,TOL_T1),
+    t2_2: numCell(37,TOL_T2), t2_4: numCell(31,TOL_T2), t2_8: numCell(25,TOL_T2), t2_16: numCell(19,TOL_T2)
+  };
+
+  function hintFor(el){ var n = el.nextElementSibling; return (n && n.classList.contains("hint")) ? n : null; }
+  function clearStatus(el){
+    if (!el) return;
+    el.removeAttribute("data-s");
+    var h = hintFor(el); if (h) h.remove();
+  }
+  function setStatus(el, r){
+    clearStatus(el);
+    el.setAttribute("data-s", r.s);
+    if (r.hint){
+      var h = document.createElement("div"); h.className = "hint " + r.s; h.textContent = r.hint;
+      el.insertAdjacentElement("afterend", h);
+    }
+  }
+
+  /* --- schéma : non corrigé automatiquement --- */
+  function checkSchema(){
+    if (!strokes.length) return R("ko", "Le schéma est vide.");
+    return R("na", "Faire vérifier le schéma par le professeur.");
+  }
+
+  verifyBtn.addEventListener("click", function(){
+    commitText();
+    verifyBtn.disabled = true; verifyBtn.textContent = "Vérification en cours…";
+    resultEl.className = ""; resultEl.textContent = "";
+    var counts = {ok:0, warn:0, ko:0, na:0}, total = 0;
+    Object.keys(RULES).forEach(function(k){
+      var el = document.querySelector('[data-k="'+k+'"]');
+      var r = RULES[k](el.value || "");
+      setStatus(el, r); counts[r.s]++; total++;
+    });
+    var sr = checkSchema();
+    setStatus(canvas, sr); counts[sr.s]++; total++;
+
+    var cls, msg;
+    if (counts.ko > 0){
+      cls = "ko";
+      msg = "Certaines réponses sont incorrectes ou incomplètes (en rouge). Corrige-les puis relance la vérification.";
+      if (counts.warn > 0) msg += " D’autres sont justes mais ne sont pas correctement rédigées (en orange).";
+    } else if (counts.warn > 0){
+      cls = "warn";
+      msg = "Toutes tes réponses sont correctes, mais certaines ne sont pas correctement rédigées (en orange) : écris des phrases complètes.";
+    } else {
+      cls = "ok";
+      msg = "Bravo, toutes les réponses sont correctes !";
+    }
+    if (counts.na > 0 && counts.ko === 0) {
+      msg = (counts.warn ? msg + " " : "Toutes les réponses vérifiées sont correctes. ") + "Pense à faire vérifier le schéma de la question 2 par le professeur.";
+      if (!counts.warn) cls = "ok";
+    } else if (counts.na > 0) {
+      msg += " Pense aussi à faire vérifier le schéma de la question 2 par le professeur.";
+    }
+    resultEl.className = cls;
+    resultEl.textContent = msg;
+    var sc = document.createElement("span"); sc.className = "score";
+    sc.textContent = counts.ok + " réponse" + (counts.ok > 1 ? "s" : "") + " correcte" + (counts.ok > 1 ? "s" : "") + " sur " + total + ".";
+    resultEl.appendChild(sc);
+    verifyBtn.disabled = false; verifyBtn.textContent = "Vérifier les réponses";
+    try { resultEl.scrollIntoView({behavior:"smooth", block:"nearest"}); } catch(e){}
+  });
+
+  window.addEventListener("resize", resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+  resize();
+})();
+</script>
+</body>
+</html>
