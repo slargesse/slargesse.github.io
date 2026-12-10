@@ -46,7 +46,7 @@ input.f.num{text-align:center}
 .yax{position:relative;width:28px;height:300px}
 .yax span{position:absolute;right:2px;transform:translateY(50%);font-size:.78rem;color:var(--muted)}
 .plot{position:relative;height:300px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(6,1fr)}
-.grid{position:absolute;left:0;right:0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);pointer-events:none}
+.grid{position:absolute;left:-5px;right:0;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none}.grid.major{border-top-color:color-mix(in srgb,var(--ink) 30%,transparent)}
 .col{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;z-index:1;border-right:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .col .bar{width:100%;background:var(--bar);transition:height .25s}
 .col input{width:calc(100% - 8px);max-width:58px;margin-bottom:3px;padding:3px 2px}
@@ -84,7 +84,7 @@ Le directeur a besoin des résultats car il doit lancer une campagne de promotio
 <div class="problem"><b>Problématique :</b><br><i><b>Quel est le pourcentage de clients de moins de 40 ans ?</b></i></div>
 
 <h3>Question 1 :</h3>
-<p class="q"><span class="n">1.1.</span> Compléter le tableau et le graphique ci-dessous. <span style="color:var(--muted);font-size:.9rem">(Dans le graphique, saisis l’effectif au-dessus de chaque barre manquante.)</span></p>
+<p class="q"><span class="n">1.1.</span> Compléter le tableau et le graphique ci-dessous. <span style="color:var(--muted);font-size:.9rem">(Dans le graphique, chaque graduation de l’axe des effectifs vaut 1 ; saisis l’effectif au-dessus de chaque barre manquante.)</span></p>
 
 <table id="tbl" aria-label="Tableau des effectifs et fréquences">
   <thead><tr><th>Âge des clients</th><th>Effectif</th><th>Fréquence (%)</th></tr></thead>
@@ -155,7 +155,7 @@ function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function fmt(x){return String(Math.round(x*100)/100).replace(".",",");}
 
 function genData(){
-  var Ns=[100,125,200,250,400],N,counts;
+  var Ns=[100,125,200],N,counts;
   for(;;){
     N=Ns[rnd(0,Ns.length-1)];
     var w=CLASSES.map(function(){return 0.4+Math.random()*2;});
@@ -166,7 +166,7 @@ function genData(){
     var order=raw.map(function(x,i){return [x-Math.floor(x),i];}).sort(function(a,b){return b[0]-a[0];});
     for(var k=0;k<rest;k++)counts[order[k][1]]++;
     var sorted=counts.slice().sort(function(a,b){return b-a;});
-    if(Math.min.apply(null,counts)>=Math.ceil(0.03*N) && sorted[0]-sorted[1]>=Math.max(3,Math.round(0.04*N)) && sorted[0]<=0.45*N) break;
+    if(Math.min.apply(null,counts)>=Math.ceil(0.03*N) && sorted[0]-sorted[1]>=Math.max(3,Math.round(0.04*N)) && sorted[0]<=0.4*N) break;
   }
   return {N:N,c:counts};
 }
@@ -191,13 +191,15 @@ function build(){
   tb.appendChild(tr);
 
   // graphique
-  var max=Math.max.apply(null,D.c), step=niceStep(max), top=Math.ceil((max*1.1)/step)*step;
+  var max=Math.max.apply(null,D.c), top=Math.ceil((max+3)/5)*5, U=7;
   D.top=top;
   var yax=document.getElementById("yax"),plot=document.getElementById("plot"),xax=document.getElementById("xax");
+  yax.style.height=plot.style.height=(top*U)+"px";
   yax.innerHTML="";plot.innerHTML="";xax.innerHTML="";
-  for(var v=0;v<=top;v+=step){
-    var sp=document.createElement("span");sp.textContent=v;sp.style.bottom=(v/top*100)+"%";yax.appendChild(sp);
-    if(v>0){var g=document.createElement("div");g.className="grid";g.style.bottom=(v/top*100)+"%";plot.appendChild(g);}
+  for(var v=0;v<=top;v++){
+    var major=v%5===0;
+    if(major){var sp=document.createElement("span");sp.textContent=v;sp.style.bottom=(v/top*100)+"%";yax.appendChild(sp);}
+    if(v>0){var g=document.createElement("div");g.className="grid"+(major?" major":"");g.style.bottom=(v/top*100)+"%";plot.appendChild(g);}
   }
   CLASSES.forEach(function(_,i){
     var col=document.createElement("div");col.className="col";
