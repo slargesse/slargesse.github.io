@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquête dans un magasin de sport – Représentations statistiques</title>
+<meta name="claude:search" content="Fiche d'exercices interactive de statistiques (seconde) : enquête sur l'âge des clients d'un magasin de sport. L'élève complète un tableau d'effectifs et de fréquences, un histogramme, répond à des questions et clique sur « Vérifier les réponses » pour voir les réponses surlignées en vert, orange ou rouge. Les données sont tirées au hasard à chaque ouverture.">
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#c9cfdb;--paper:#fff;--bg:#eef1f6;--accent:#1f3a93;--ok:#cdf1d4;--okb:#2e9e4a;--part:#ffe2b3;--partb:#e8890c;--bad:#ffcdcd;--badb:#d33;--bar:#1010e0}
+@media (prefers-color-scheme:dark){:root{--ink:#e8ebf2;--muted:#a3abbb;--line:#3a4256;--paper:#1b2030;--bg:#11141d;--accent:#8fa6ff;--ok:#1d4a2a;--okb:#4cc46c;--part:#5a3d0c;--partb:#f0a030;--bad:#5a1f1f;--badb:#ff6b6b;--bar:#6c7cff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sheet{max-width:820px;margin:24px auto;padding:28px 32px 36px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+@media(max-width:600px){.sheet{margin:0;border-radius:0;padding:18px 14px 28px}}
+.chap{font-size:.85rem;color:var(--muted);font-style:italic;margin:0 0 6px}
+h1{margin:0 0 16px;font-size:1.5rem;text-align:center;letter-spacing:.02em;padding:12px;border:1.5px solid var(--ink);border-radius:4px}
+.ident{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.ident label{flex:1 1 220px;font-weight:600;display:flex;gap:8px;align-items:baseline}
+.ident input{flex:1;min-width:0;border:0;border-bottom:1.5px dotted var(--muted);background:transparent;color:var(--ink);font:inherit;padding:2px 4px}
+h2{text-align:center;margin:20px 0 8px;font-size:1.25rem}
+.problem{margin:18px 0;padding:10px 14px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.problem b{color:var(--accent)}
+h3{margin:26px 0 6px;font-size:1rem;font-variant:small-caps;letter-spacing:.04em}
+.q{margin:14px 0 4px 14px}
+.q .n{font-weight:600}
+table{border-collapse:collapse;margin:10px auto;min-width:min(100%,430px)}
+th,td{border:1px solid var(--ink);padding:5px 10px;text-align:center}
+th{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+td input{width:90px}
+input.f,textarea.f{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:5px;padding:4px 8px;transition:background .2s,border-color .2s}
+input.f:focus,textarea.f:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea.f{width:100%;display:block;resize:vertical;min-height:58px;margin:4px 0}
+input.f.num{text-align:center}
+.f.ok{background:var(--ok)!important;border-color:var(--okb)!important}
+.f.part{background:var(--part)!important;border-color:var(--partb)!important}
+.f.bad{background:var(--bad)!important;border-color:var(--badb)!important}
+.hint{font-size:.85rem;color:var(--partb);margin:0 0 2px;min-height:0}
+.fixed{font-weight:500}
+.chart{margin:18px auto 30px;max-width:620px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:6px}
+.ylab{grid-column:1/3;font-size:.8rem;color:var(--muted)}
+.yax{position:relative;width:28px;height:300px}
+.yax span{position:absolute;right:2px;transform:translateY(50%);font-size:.78rem;color:var(--muted)}
+.plot{position:relative;height:300px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(6,1fr)}
+.grid{position:absolute;left:0;right:0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);pointer-events:none}
+.col{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;z-index:1;border-right:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.col .bar{width:100%;background:var(--bar);transition:height .25s}
+.col input{width:calc(100% - 8px);max-width:58px;margin-bottom:3px;padding:3px 2px}
+.xax{grid-column:2;position:relative;height:26px;font-size:.78rem;color:var(--muted)}
+.xax span{position:absolute;top:3px;transform:translateX(-50%)}
+.xax em{position:absolute;right:-30px;top:3px;font-style:normal}
+.note{font-size:.85rem;color:var(--muted);text-align:center;margin:-18px 0 14px}
+.btn{font:inherit;border:0;border-radius:8px;padding:10px 20px;cursor:pointer;background:var(--accent);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){.btn{color:#10142a}}
+.btn.sec{background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:6px 14px;font-weight:500;font-size:.9rem}
+.btn:focus-visible{outline:3px solid var(--partb);outline-offset:2px}
+.call{margin:8px 0 8px 14px;padding:8px 12px;border:1.5px dashed var(--muted);border-radius:6px;font-size:.95rem}
+.call .tools{margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.call a{color:var(--accent);font-weight:600}
+.actions{margin-top:30px;border-top:1px solid var(--line);padding-top:20px;text-align:center}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:.85rem;margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1.5px solid}
+.result{margin:16px auto 0;font-weight:600;min-height:1.5em}
+.small{font-size:.8rem;color:var(--muted);margin-top:12px}
+</style>
+
+<main class="sheet">
+<p class="chap">Chapitre 2 : Représentations statistiques</p>
+<h1>III. PRÉPARATION À L’ÉVALUATION</h1>
+<div class="ident">
+  <label>Nom : <input type="text" aria-label="Nom"></label>
+  <label>Prénom : <input type="text" aria-label="Prénom"></label>
+</div>
+
+<h2>Enquête dans un magasin de sport.</h2>
+<p>Lucie fait un stage dans un grand magasin de sport.<br>
+Son tuteur lui demande de réaliser une enquête sur l’âge des clients du magasin. Un employé a commencé cette enquête avant de partir en congé maladie et il a laissé un tableau et un graphique incomplets.<br>
+Le directeur a besoin des résultats car il doit lancer une campagne de promotion et veut connaître le pourcentage de clients âgés de moins de 40 ans.</p>
+
+<div class="problem"><b>Problématique :</b><br><i><b>Quel est le pourcentage de clients de moins de 40 ans ?</b></i></div>
+
+<h3>Question 1 :</h3>
+<p class="q"><span class="n">1.1.</span> Compléter le tableau et le graphique ci-dessous. <span style="color:var(--muted);font-size:.9rem">(Dans le graphique, saisis l’effectif au-dessus de chaque barre manquante.)</span></p>
+
+<table id="tbl" aria-label="Tableau des effectifs et fréquences">
+  <thead><tr><th>Âge des clients</th><th>Effectif</th><th>Fréquence (%)</th></tr></thead>
+  <tbody></tbody>
+</table>
+
+<div class="chart" id="chart" role="group" aria-label="Histogramme des effectifs par classe d’âge">
+  <div class="ylab">Effectifs</div>
+  <div class="yax" id="yax"></div>
+  <div class="plot" id="plot"></div>
+  <div></div>
+  <div class="xax" id="xax"></div>
+</div>
+<p class="note">Âges (en années)</p>
+
+<p class="q"><span class="n">1.2.</span> Comment s’appelle ce type de graphique ?</p>
+<div class="q"><textarea class="f" data-id="q12" rows="2" aria-label="Réponse 1.2"></textarea><p class="hint"></p></div>
+
+<p class="q"><span class="n">1.3.</span> Quelle est la population étudiée dans cette enquête ?</p>
+<div class="q"><textarea class="f" data-id="q13" rows="2" aria-label="Réponse 1.3"></textarea><p class="hint"></p></div>
+
+<p class="q"><span class="n">1.4.</span> Quel est le caractère étudié dans cette enquête ?</p>
+<div class="q"><textarea class="f" data-id="q14" rows="2" aria-label="Réponse 1.4"></textarea><p class="hint"></p></div>
+
+<p class="q"><span class="n">1.5.</span> De quel type de caractère s’agit-il ?</p>
+<div class="q"><textarea class="f" data-id="q15" rows="2" aria-label="Réponse 1.5"></textarea><p class="hint"></p></div>
+
+<h3>Question 2 :</h3>
+<p class="q">Allumer la calculatrice NumWorks (ou ouvrir son émulateur en ligne).</p>
+<p class="q"><span class="n">2.1.</span> Réaliser le diagramme circulaire correspondant aux données du tableau sur la calculatrice NumWorks.</p>
+<div class="call"><b>⚠ Appel 1 :</b> Appelez le professeur pour présenter votre diagramme.
+  <div class="tools"><a href="https://www.numworks.com/simulator/" target="_blank" rel="noopener">Ouvrir l’émulateur en ligne NumWorks ↗</a></div>
+</div>
+
+<p class="q"><span class="n">2.2.</span> Quelle classe d’âge est la plus représentée parmi les clients ?</p>
+<div class="q"><textarea class="f" data-id="q22" rows="2" aria-label="Réponse 2.2"></textarea><p class="hint"></p></div>
+
+<h3>Question 3 :</h3>
+<p class="q"><span class="n">3.1.</span> À quelles classes d’âge correspondent les clients de moins de 40 ans ?</p>
+<div class="q"><textarea class="f" data-id="q31" rows="2" aria-label="Réponse 3.1"></textarea><p class="hint"></p></div>
+
+<p class="q"><span class="n">3.2.</span> Quel pourcentage des clients ces classes d’âge représentent-elles ?</p>
+<div class="q"><textarea class="f" data-id="q32" rows="2" aria-label="Réponse 3.2"></textarea><p class="hint"></p></div>
+
+<h3>Question 4 : Conclusion.</h3>
+<p class="q">Rédiger la réponse de Lucie pour répondre à la problématique.</p>
+<div class="q"><textarea class="f" data-id="q4" rows="3" aria-label="Réponse question 4"></textarea><p class="hint"></p></div>
+
+<div class="actions">
+  <button type="button" class="btn" id="check">Vérifier les réponses</button>
+  <div class="result" id="result" role="status" aria-live="polite"></div>
+  <div class="legend">
+    <span><i style="background:var(--ok);border-color:var(--okb)"></i>Correct</span>
+    <span><i style="background:var(--part);border-color:var(--partb)"></i>Correct, mais pas rédigé en phrase complète</span>
+    <span><i style="background:var(--bad);border-color:var(--badb)"></i>Faux ou vide</span>
+  </div>
+  <p class="small">Les effectifs sont tirés au hasard à chaque ouverture de la page. <button type="button" class="btn sec" id="renew">Nouvelles données</button></p>
+</div>
+</main>
+
+<script>
+(function(){
+"use strict";
+var CLASSES=[[10,20],[20,30],[30,40],[40,50],[50,60],[60,70]];
+var D; // données courantes
+
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function fmt(x){return String(Math.round(x*100)/100).replace(".",",");}
+
+function genData(){
+  var Ns=[100,125,200,250,400],N,counts;
+  for(;;){
+    N=Ns[rnd(0,Ns.length-1)];
+    var w=CLASSES.map(function(){return 0.4+Math.random()*2;});
+    var s=w.reduce(function(a,b){return a+b;},0);
+    var raw=w.map(function(x){return x/s*N;});
+    counts=raw.map(Math.floor);
+    var rest=N-counts.reduce(function(a,b){return a+b;},0);
+    var order=raw.map(function(x,i){return [x-Math.floor(x),i];}).sort(function(a,b){return b[0]-a[0];});
+    for(var k=0;k<rest;k++)counts[order[k][1]]++;
+    var sorted=counts.slice().sort(function(a,b){return b-a;});
+    if(Math.min.apply(null,counts)>=Math.ceil(0.03*N) && sorted[0]-sorted[1]>=Math.max(3,Math.round(0.04*N)) && sorted[0]<=0.45*N) break;
+  }
+  return {N:N,c:counts};
+}
+
+function niceStep(max){var steps=[5,10,20,25,50,100,200];for(var i=0;i<steps.length;i++){if(max/steps[i]<=7)return steps[i];}return 200;}
+
+function label(i){return "["+CLASSES[i][0]+" ; "+CLASSES[i][1]+"[";}
+
+function build(){
+  D=genData();
+  var shown=[0,2,4]; // effectifs donnés dans le tableau ; les autres sont dans le graphique
+  var tb=document.querySelector("#tbl tbody");
+  tb.innerHTML="";
+  CLASSES.forEach(function(_,i){
+    var tr=document.createElement("tr");
+    var given=shown.indexOf(i)>=0;
+    tr.innerHTML="<td>"+label(i)+"</td><td>"+(given?'<span class="fixed">'+D.c[i]+"</span>":'<input class="f num" data-id="eff'+i+'" inputmode="decimal" aria-label="Effectif '+label(i)+'">')+'</td><td><input class="f num" data-id="fr'+i+'" inputmode="decimal" aria-label="Fréquence '+label(i)+'"></td>';
+    tb.appendChild(tr);
+  });
+  var tr=document.createElement("tr");
+  tr.innerHTML='<th>Total</th><td><input class="f num" data-id="efft" inputmode="decimal" aria-label="Effectif total"></td><td><input class="f num" data-id="frt" inputmode="decimal" aria-label="Fréquence totale"></td>';
+  tb.appendChild(tr);
+
+  // graphique
+  var max=Math.max.apply(null,D.c), step=niceStep(max), top=Math.ceil((max*1.1)/step)*step;
+  D.top=top;
+  var yax=document.getElementById("yax"),plot=document.getElementById("plot"),xax=document.getElementById("xax");
+  yax.innerHTML="";plot.innerHTML="";xax.innerHTML="";
+  for(var v=0;v<=top;v+=step){
+    var sp=document.createElement("span");sp.textContent=v;sp.style.bottom=(v/top*100)+"%";yax.appendChild(sp);
+    if(v>0){var g=document.createElement("div");g.className="grid";g.style.bottom=(v/top*100)+"%";plot.appendChild(g);}
+  }
+  CLASSES.forEach(function(_,i){
+    var col=document.createElement("div");col.className="col";
+    var given=shown.indexOf(i)>=0;
+    var bar=document.createElement("div");bar.className="bar";bar.dataset.i=i;
+    if(given){ // barre à compléter par l'élève
+      var inp=document.createElement("input");inp.className="f num";inp.dataset.id="g"+i;inp.setAttribute("inputmode","decimal");inp.setAttribute("aria-label","Effectif de la barre "+label(i));
+      inp.addEventListener("input",function(){setBar(bar,inp.value);});
+      col.appendChild(inp);bar.style.height="0%";
+    }else{
+      bar.style.height=(D.c[i]/top*100)+"%";
+    }
+    col.appendChild(bar);plot.appendChild(col);
+  });
+  CLASSES.forEach(function(c,i){
+    var s=document.createElement("span");s.textContent=c[0];s.style.left=(i/6*100)+"%";xax.appendChild(s);
+  });
+  var s=document.createElement("span");s.textContent="70";s.style.left="100%";xax.appendChild(s);
+  
+
+
+  // reset champs et état
+  document.querySelectorAll(".f").forEach(function(f){f.value="";clear(f);});
+  document.getElementById("result").textContent="";
+}
+
+function setBar(bar,val){
+  var v=parseNum(val);
+  if(v==null||v<0)v=0;
+  bar.style.height=Math.min(100,v/D.top*100)+"%";
+}
+
+/* ---------- Outils d'analyse ---------- */
+function parseNum(s){
+  s=String(s).trim().replace(/\s/g,"").replace(",",".");
+  if(s===""||!/^-?\d+(\.\d+)?$/.test(s))return null;
+  return parseFloat(s);
+}
+function nums(t){return (t.replace(/\d\s+(?=\d{3}\b)/g,"").match(/\d+(?:[.,]\d+)?/g)||[]).map(function(x){return parseFloat(x.replace(",","."));});}
+function norm(t){return t.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();}
+var VERB=/\b(est|sont|s'agit|ont|a|ai|as|sera|seront|represente|représente|representent|représentent|correspond|correspondent|etudie|étudie|etudié|étudié|etudies|étudiés|etudiee|étudiée|constituent|constitue|vaut|valent|forment|appartient|appartiennent|compte|comptent|reste|sont|obtient|obtenons|trouve|trouvons|peut|peuvent|faut)\b/;
+var AGE=/(^|[^a-zà-ÿ])[aâ]ges?([^a-zà-ÿ]|$)/;
+function isSentence(raw){
+  var t=norm(raw);
+  var words=t.split(/\s+/).filter(function(w){return /[a-zà-ÿ0-9]/i.test(w);});
+  return words.length>=4 && VERB.test(t);
+}
+function pctOf(raw){
+  var m=raw.match(/(\d+(?:[.,]\d+)?)\s*(%|pour ?cent)/i);
+  return m?parseFloat(m[1].replace(",",".")):null;
+}
+function near(a,b){return Math.abs(a-b)<0.006;}
+
+/* ---------- Correction ---------- */
+// Retourne "ok" | "part" | "bad"
+function gradeText(id,raw){
+  var t=norm(raw);
+  if(!t)return "bad";
+  var content=false;
+  var below=D.c[0]+D.c[1]+D.c[2], pct=below/D.N*100;
+  var maxI=D.c.indexOf(Math.max.apply(null,D.c));
+  var ns=nums(raw);
+  switch(id){
+    case "q12": content=/histogramme/.test(t)&&!/(diagramme|batons|bâtons|secteur)/.test(t); break;
+    case "q13": content=/client/.test(t)&&!AGE.test(t.replace(/clients? (de|du) magasin/,"")); break;
+    case "q14": content=AGE.test(t)&&!/(sexe|prix|sport)/.test(t); break;
+    case "q15": content=/quantitati/.test(t)&&!/qualitati/.test(t); break;
+    case "q22": content=ns.length>=2&&ns[0]===CLASSES[maxI][0]&&ns[1]===CLASSES[maxI][1]&&ns.length===2; break;
+    case "q31":
+      var set=Object.keys(ns.reduce(function(o,x){o[x]=1;return o;},{})).map(Number).sort(function(a,b){return a-b;});
+      content=set.length===4&&set[0]===10&&set[1]===20&&set[2]===30&&set[3]===40; break;
+    case "q32":
+      var p=pctOf(raw);
+      if(p==null){var o=ns.filter(function(x){return near(x,pct);});content=o.length>0;}
+      else content=near(p,pct);
+      break;
+    case "q4":
+      var p4=pctOf(raw);
+      content=p4!=null&&near(p4,pct)&&ns.indexOf(40)>=0&&/client/.test(t);
+      break;
+  }
+  if(!content)return "bad";
+  return isSentence(raw)?"ok":"part";
+}
+function gradeNum(id,raw){
+  var v=parseNum(raw);
+  if(v==null)return "bad";
+  var exp;
+  if(id==="efft")exp=D.N;
+  else if(id==="frt")exp=100;
+  else if(id.indexOf("eff")===0)exp=D.c[+id.slice(3)];
+  else if(id.indexOf("fr")===0)exp=D.c[+id.slice(2)]/D.N*100;
+  else if(id.charAt(0)==="g")exp=D.c[+id.slice(1)];
+  return near(v,exp)?"ok":"bad";
+}
+
+function clear(f){f.classList.remove("ok","part","bad");var h=f.parentNode.querySelector&&f.parentNode.querySelector(".hint");if(h&&f.tagName==="TEXTAREA")h.textContent="";}
+
+function check(){
+  var cnt={ok:0,part:0,bad:0};
+  document.querySelectorAll(".f").forEach(function(f){
+    var id=f.dataset.id,g=f.tagName==="TEXTAREA"?gradeText(id,f.value):gradeNum(id,f.value);
+    clear(f);f.classList.add(g);cnt[g]++;
+    if(g==="part"){var h=f.parentNode.querySelector(".hint");if(h)h.textContent="Réponse juste, mais écris une phrase complète (avec un verbe).";}
+  });
+  var tot=cnt.ok+cnt.part+cnt.bad;
+  var r=document.getElementById("result");
+  r.textContent=cnt.ok+" correcte"+(cnt.ok>1?"s":"")+" sur "+tot+(cnt.part?" · "+cnt.part+" à mieux rédiger":"")+(cnt.bad?" · "+cnt.bad+" fausse"+(cnt.bad>1?"s":"")+" ou vide"+(cnt.bad>1?"s":""):"")+(cnt.ok===tot?" — bravo !":"");
+}
+
+document.addEventListener("input",function(e){var f=e.target;if(f.classList&&f.classList.contains("f"))clear(f);});
+document.getElementById("check").addEventListener("click",check);
+document.getElementById("renew").addEventListener("click",build);
+build();
+})();
+</script>
+</body>
+</html>
